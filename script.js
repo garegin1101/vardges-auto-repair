@@ -618,33 +618,25 @@ form.addEventListener("submit", async (e) => {
   }
   submitBtn.textContent = "Sending…";
 
-  // POST into the hidden iframe — owner notification via FormSubmit
-  form.submit();
-  preparedPhotos = null;
-
-  // Send customer confirmation via Google Apps Script (fire-and-forget)
-  const fnameVal = form.querySelector("#fname").value.trim();
-  fetch(GAS_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ to: emailField.value, name: fnameVal }),
-  }).catch(() => {
-    /* silent – owner email already sent */
-  });
-
-  // Show confirmation immediately after dispatching the POST
-  setTimeout(() => {
+  try {
+    const payload = new FormData(form);
+    const response = await fetch(form.action.replace("formsubmit.co/","formsubmit.co/ajax/"), {method:"POST",headers:{Accept:"application/json"},body:payload});
+    const result = await response.json();
+    if(!response.ok || !(result.success === true || result.success === "true")) throw new Error(result.message || "Submission rejected");
     form.reset();
-    modelSelect.disabled = true;
-    successMsg.textContent = "✔ Thank you! We'll be in touch shortly.";
-    successMsg.style.borderColor = "";
-    successMsg.style.color = "";
+    modelSelect.disabled=true;
+    successMsg.textContent="✔ Request accepted. Our team will contact you shortly.";
+    successMsg.style.color="";
     successMsg.classList.add("show");
-    setTimeout(() => successMsg.classList.remove("show"), 6000);
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send Request";
-  }, 400);
+  } catch(error) {
+    successMsg.textContent="We could not confirm your request was received. Your details and photos are still here. Please call (323) 677-4777 before retrying.";
+    successMsg.style.color="#ffb4a9";
+    successMsg.classList.add("show");
+  } finally {
+    preparedPhotos=null;
+    submitBtn.disabled=false;
+    submitBtn.textContent="Send Request";
+  }
 });
 
 // ── Smooth-scroll for hash links ─────────────────────────
