@@ -507,7 +507,8 @@ form.addEventListener("formdata", (event) => {
   event.formData.delete("attachment[]");
   Array.from(photos).forEach((photo, index) => {
     const field = index === 0 ? "attachment" : "attachment" + (index + 1);
-    event.formData.append(field, photo);
+    const ext = (photo.name.match(/\.[a-z0-9]+$/i)||[".jpg"])[0];
+    event.formData.append(field, photo, "damage-photo-"+String(index+1).padStart(2,"0")+ext.toLowerCase());
   });
 });
 
