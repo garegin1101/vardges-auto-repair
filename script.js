@@ -432,38 +432,27 @@ let preparedPhotos = null;
 
 const photoPicker = document.getElementById("damage-photos");
 let selectedPhotos = [];
-const gallery = document.createElement("div");
-gallery.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:12px 0";
-const count = document.createElement("p");
-count.setAttribute("aria-live","polite");
-photoPicker.after(count,gallery);
+const camera=document.createElement("input");camera.type="file";camera.accept="image/*";camera.setAttribute("capture","environment");camera.hidden=true;
+photoPicker.hidden=true;photoPicker.style.display="none";camera.style.display="none";
+const oldLabel=document.querySelector('label[for="damage-photos"]');if(oldLabel)oldLabel.hidden=true;
+const actions=document.createElement("div");actions.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0";
+function photoButton(label,picker){const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.style.cssText="padding:12px 6px;border:1px solid #d4af37;border-radius:8px;background:#211e16;color:#f3c45f;font-size:14px;font-weight:600;cursor:pointer";btn.onclick=()=>picker.click();actions.append(btn);return btn;}
+const take=photoButton("📷 Take Photo",camera),add=photoButton("+ Add Photos",photoPicker);
+const gallery=document.createElement("div");gallery.style.cssText="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0";
+const count=document.createElement("p");count.setAttribute("aria-live","polite");count.style.cssText="font-size:12px;margin:6px 0";
+photoPicker.after(camera,actions,count,gallery);
 function renderPhotos(){
-  gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));
-  gallery.replaceChildren();
-  count.textContent = selectedPhotos.length + " / 10 photos selected";
-  selectedPhotos.forEach((file,i)=>{
-    const tile=document.createElement("div");
-    const img=document.createElement("img");
-    img.src=URL.createObjectURL(file); img.alt="Photo "+(i+1);
-    img.style.cssText="width:100%;height:100px;object-fit:cover;border-radius:8px";
-    const remove=document.createElement("button");remove.type="button";remove.textContent="Remove "+(i+1);
-    remove.style.cssText="width:100%;padding:8px;cursor:pointer";
-    remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};
-    tile.append(img,remove);gallery.append(tile);
-  });
+ gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));gallery.replaceChildren();
+ count.textContent=selectedPhotos.length+" / 10 photos selected";take.disabled=add.disabled=selectedPhotos.length>=10;
+ selectedPhotos.forEach((file,i)=>{
+ const tile=document.createElement("div");tile.style.cssText="position:relative;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:8px";
+ const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Photo "+(i+1);img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
+ const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove photo "+(i+1));remove.style.cssText="position:absolute;top:4px;right:4px;width:30px;height:30px;border:1px solid #fff;border-radius:50%;background:#111d;color:white;font-size:22px;line-height:1;padding:0;cursor:pointer";remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};tile.append(img,remove);gallery.append(tile);
+ });
 }
-photoPicker.addEventListener("change",()=>{
-  const incoming=Array.from(photoPicker.files);
-  for(const file of incoming){
-    if(selectedPhotos.length>=10)break;
-    selectedPhotos.push(file);
-  }
-  photoPicker.value="";
-  renderPhotos();
-  if(incoming.length && selectedPhotos.length===10)count.textContent+=" — maximum reached";
-});
-form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});
-renderPhotos();
+function collect(picker){for(const file of Array.from(picker.files)){if(selectedPhotos.length>=10)break;selectedPhotos.push(file);}picker.value="";renderPhotos();}
+photoPicker.addEventListener("change",()=>collect(photoPicker));camera.addEventListener("change",()=>collect(camera));
+form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});renderPhotos();
 const yearInput=document.createElement("input");
 yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder="e.g. 1983 or 2026";yearInput.id="vehicle-year";
 const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent="Vehicle Year";
