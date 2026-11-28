@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar una cita | Starline Collision Center</title>
+  <meta name="description" content="Reserve una cita para un estimado, inspección o reparación de su vehículo en Los Ángeles." />
+  <link rel="canonical" href="https://starlinecollision.com/es/booking.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .booking-page { min-height: 100vh; background: var(--black); }
+    .booking-header { border-bottom: 1px solid rgba(212,175,55,0.18); background: var(--dark); }
+    .booking-header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .booking-brand { font-family: var(--font-main); font-weight: 900; color: var(--gold); font-size: 1.1rem; }
+    .booking-brand span { display: block; color: var(--gray); font-size: 0.62rem; letter-spacing: 0.16em; }
+    .booking-home { color: var(--gray-light); font-size: 0.9rem; }
+    .booking-home:hover { color: var(--gold); }
+    .booking-main { padding: 64px 0 88px; }
+    .booking-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+    .booking-heading h1 { margin: 0 0 14px; font-family: var(--font-main); font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    .booking-heading p:last-child { max-width: 620px; margin: 0 auto; color: var(--gray); }
+    .booking-layout { display: grid; grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.6fr); gap: 28px; align-items: start; }
+    .booking-details, .booking-calendar-wrap { border: 1px solid rgba(212,175,55,0.18); background: var(--dark2); border-radius: var(--radius); }
+    .booking-details { padding: 28px; }
+    .booking-details h2 { font-size: 1.15rem; margin-bottom: 16px; }
+    .booking-details ul { list-style: none; display: grid; gap: 13px; }
+    .booking-details li { color: var(--gray-light); font-size: 0.92rem; padding-left: 20px; position: relative; }
+    .booking-details li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .booking-note { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--gray); font-size: 0.85rem; }
+    .booking-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .booking-calendar-wrap { min-height: 560px; overflow: hidden; }
+    .booking-pending { min-height: 560px; padding: 48px 32px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .booking-pending[hidden], .booking-frame[hidden] { display: none; }
+    .booking-pending h2 { font-size: 1.5rem; margin-bottom: 10px; }
+    .booking-pending p { max-width: 440px; color: var(--gray); margin-bottom: 22px; }
+    .booking-frame { display: block; width: 100%; height: 1050px; border: 0; background: #fff; }
+    .booking-emergency { margin-top: 24px; color: var(--gray); text-align: center; font-size: 0.84rem; }
+    .booking-emergency a { color: var(--gold); font-weight: 700; }
+    @media (max-width: 760px) {
+      .booking-main { padding: 44px 0 64px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .booking-details { order: 2; }
+      .booking-calendar-wrap, .booking-pending { min-height: 500px; }
+      .booking-frame { height: 1250px; }
+    }
+    @media (max-width: 480px) {
+      .booking-header-inner { min-height: 68px; }
+      .booking-home { font-size: 0.82rem; }
+      .booking-details { padding: 22px; }
+      .booking-pending { padding: 32px 20px; }
+    }
+  </style>
+<link rel="alternate" hreflang="en-US" href="https://starlinecollision.com/booking.html"><link rel="alternate" hreflang="es-US" href="https://starlinecollision.com/es/booking.html"></head>
+<body>
+  <div class="booking-page">
+    <div class="topbar">
+      <span><a href="tel:3236774777">Llame al (323) 677-4777</a></span>
+      <span>2225 Long Beach Ave, Los Angeles, CA 90058</span>
+    </div>
+
+    <header class="booking-header">
+      <div class="container booking-header-inner">
+        <a href="index.html" class="booking-brand">STARLINE<span>COLLISION CENTER</span></a>
+        <a href="index.html" class="booking-home">Volver al sitio</a>
+      </div>
+    </header>
+
+    <main class="booking-main">
+      <div class="container">
+        <div class="booking-heading">
+          <p class="section-label">Programe su visita</p>
+          <h1>Reserve una <span class="gold">cita</span></h1>
+          <p>Elija una hora para un estimado, inspección, reclamo de seguro o entrega de su vehículo para reparación.</p>
+        </div>
+
+        <div class="booking-layout">
+          <aside class="booking-details">
+            <h2>Tenga estos datos a mano</h2>
+            <ul>
+              <li>Nombre completo, correo electrónico y teléfono</li>
+              <li>Año, marca y modelo del vehículo</li>
+              <li>Motivo de su visita</li>
+            </ul>
+            <p class="booking-note">¿Necesita ayuda o no es seguro conducir su vehículo? Llámenos al <a href="tel:3236774777">(323) 677-4777</a>. En caso de lesiones, incendio o peligro inmediato, contacte primero a emergencias.</p>
+          </aside>
+
+          <section class="booking-calendar-wrap" aria-label="Calendario de citas">
+            <div style="padding:24px;border-bottom:1px solid rgba(212,175,55,.25)">
+<h2>Datos y fotos del vehículo</h2><p>Opcional: envíe los datos y hasta 10 fotos de su vehículo. Después elija una hora abajo. Use el mismo correo en ambos pasos.</p>
+<form id="appointment-details" class="contact-form" action="https://formsubmit.co/Starlinecollisioncenter@gmail.com" method="POST" enctype="multipart/form-data" target="_blank">
+<input type="hidden" name="_subject" value="Appointment vehicle details – Starline Collision Center"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+<div class="form-group"><label for="booking-name">Nombre completo</label><input id="booking-name" name="Name" required autocomplete="name"></div>
+<div class="form-group"><label for="booking-email">Correo electrónico</label><input id="booking-email" type="email" name="Email" required autocomplete="email"></div>
+<div class="form-group"><label for="booking-phone">Teléfono</label><input id="booking-phone" type="tel" name="Phone" required autocomplete="tel"></div>
+<div class="form-row"><div class="form-group"><label for="make">Marca del vehículo</label><select id="make" name="Vehicle Make"><option value="">Seleccione marca...</option></select></div><div class="form-group"><label for="model">Modelo del vehículo</label><select id="model" name="Vehicle Model" disabled><option value="">Seleccione modelo...</option></select></div></div>
+<div class="form-group"><label for="damage-photos">Agregue fotos de los daños (hasta 10)</label><input id="damage-photos" type="file" accept="image/*,.heic,.heif" multiple><p>Seleccione o tome fotos y elimine las que no desee enviar.</p></div>
+<p id="photo-status" role="status"></p><button class="btn btn-gold" type="submit">Enviar datos y fotos</button>
+</form></div>
+<div class="booking-pending" id="booking-pending">
+              <p class="section-label">Reservas en línea</p>
+              <h2>Llame para programar su visita</h2>
+              <p>El calendario no está disponible temporalmente. Llámenos para encontrar una hora conveniente.</p>
+              <a class="btn btn-gold" href="tel:3236774777">Llame al (323) 677-4777</a>
+            </div>
+            <iframe class="booking-frame" id="booking-frame" title="Starline Collision Center appointment calendar" loading="lazy" hidden></iframe>
+          </section>
+        </div>
+
+        <p class="booking-emergency">Para un estimado gratis sin reservar una hora, <a href="index.html#contact">envíenos una solicitud en línea</a>.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CAL_BOOKING_URL = "https://cal.com/starline-collision-g5fbqj/starline-appointment";
+    const bookingUrl = CAL_BOOKING_URL.trim();
+
+    if (bookingUrl) {
+      const calendarUrl = new URL(bookingUrl);
+      if (calendarUrl.hostname === "cal.com" || calendarUrl.hostname.endsWith(".cal.com")) {
+        calendarUrl.searchParams.set("embed", "1"); calendarUrl.searchParams.set("locale", "es");
+        calendarUrl.searchParams.set("embedType", "iframe");
+        const calendar = document.getElementById("booking-frame");
+        calendar.src = calendarUrl.toString();
+        calendar.hidden = false;
+        document.getElementById("booking-pending").hidden = true;
+      }
+    }
+  </script>
+<script>
+(()=>{const form=document.getElementById("appointment-details");
+const CAR_DATA = {
+  Acura: ["ILX", "Integra", "MDX", "RDX", "TLX", "NSX"],
+  "Alfa Romeo": ["Giulia", "Stelvio", "Tonale"],
+  "Aston Martin": ["DB11", "DBS", "DBX", "Vantage"],
+  Audi: [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "Q3",
+    "Q4 e-tron",
+    "Q5",
+    "Q7",
+    "Q8",
+    "TT",
+    "R8",
+    "e-tron GT",
+  ],
+  Bentley: ["Bentayga", "Continental GT", "Flying Spur"],
+  BMW: [
+    "2 Series",
+    "3 Series",
+    "4 Series",
+    "5 Series",
+    "7 Series",
+    "8 Series",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "M3",
+    "M4",
+    "M5",
+    "i4",
+    "iX",
+  ],
+  Buick: ["Enclave", "Encore", "Encore GX", "Envision"],
+  Cadillac: [
+    "CT4",
+    "CT5",
+    "Escalade",
+    "Escalade ESV",
+    "XT4",
+    "XT5",
+    "XT6",
+    "LYRIQ",
+  ],
+  Chevrolet: [
+    "Blazer",
+    "Bolt EV",
+    "Camaro",
+    "Colorado",
+    "Corvette",
+    "Equinox",
+    "Express",
+    "Malibu",
+    "Silverado 1500",
+    "Silverado 2500",
+    "Spark",
+    "Suburban",
+    "Tahoe",
+    "Trailblazer",
+    "Traverse",
+    "Trax",
+  ],
+  Chrysler: ["300", "Pacifica", "Voyager"],
+  Dodge: ["Challenger", "Charger", "Durango", "Hornet"],
+  Ferrari: ["296 GTB", "F8 Tributo", "Roma", "SF90 Stradale", "Portofino M"],
+  Fiat: ["500", "500X"],
+  Ford: [
+    "Bronco",
+    "Bronco Sport",
+    "Edge",
+    "Escape",
+    "Expedition",
+    "Explorer",
+    "F-150",
+    "F-250",
+    "F-350",
+    "Maverick",
+    "Mustang",
+    "Mustang Mach-E",
+    "Ranger",
+    "Transit",
+  ],
+  Genesis: ["G70", "G80", "G90", "GV70", "GV80"],
+  GMC: [
+    "Acadia",
+    "Canyon",
+    "Sierra 1500",
+    "Sierra 2500",
+    "Sierra 3500",
+    "Terrain",
+    "Yukon",
+    "Yukon XL",
+  ],
+  Honda: [
+    "Accord",
+    "Civic",
+    "CR-V",
+    "HR-V",
+    "Odyssey",
+    "Passport",
+    "Pilot",
+    "Ridgeline",
+  ],
+  Hyundai: [
+    "Elantra",
+    "Ioniq 5",
+    "Ioniq 6",
+    "Kona",
+    "Palisade",
+    "Santa Cruz",
+    "Santa Fe",
+    "Sonata",
+    "Tucson",
+    "Venue",
+  ],
+  Infiniti: ["Q50", "Q60", "QX50", "QX55", "QX60", "QX80"],
+  Jaguar: ["E-Pace", "F-Pace", "F-Type", "I-Pace", "XE", "XF"],
+  Jeep: [
+    "Cherokee",
+    "Compass",
+    "Gladiator",
+    "Grand Cherokee",
+    "Grand Wagoneer",
+    "Renegade",
+    "Wagoneer",
+    "Wrangler",
+  ],
+  Kia: [
+    "Carnival",
+    "EV6",
+    "EV9",
+    "Forte",
+    "K5",
+    "Niro",
+    "Seltos",
+    "Soul",
+    "Sorento",
+    "Sportage",
+    "Stinger",
+    "Telluride",
+  ],
+  Lamborghini: ["Huracán", "Revuelto", "Urus"],
+  "Land Rover": [
+    "Defender",
+    "Discovery",
+    "Discovery Sport",
+    "Range Rover",
+    "Range Rover Evoque",
+    "Range Rover Sport",
+    "Range Rover Velar",
+  ],
+  Lexus: ["ES", "GS", "GX", "IS", "LC", "LS", "LX", "NX", "RX", "UX"],
+  Lincoln: ["Aviator", "Corsair", "Navigator", "Nautilus"],
+  Maserati: ["Ghibli", "GranTurismo", "Grecale", "Levante", "Quattroporte"],
+  Mazda: [
+    "CX-30",
+    "CX-5",
+    "CX-50",
+    "CX-90",
+    "Mazda3",
+    "Mazda6",
+    "MX-5 Miata",
+    "MX-30",
+  ],
+  McLaren: ["720S", "Artura", "GT"],
+  "Mercedes-Benz": [
+    "A-Class",
+    "C-Class",
+    "CLA",
+    "CLS",
+    "E-Class",
+    "EQB",
+    "EQC",
+    "EQE",
+    "EQS",
+    "G-Class",
+    "GLA",
+    "GLB",
+    "GLC",
+    "GLE",
+    "GLS",
+    "S-Class",
+    "SL",
+    "AMG GT",
+  ],
+  MINI: [
+    "Clubman",
+    "Convertible",
+    "Countryman",
+    "Hardtop 2 Door",
+    "Hardtop 4 Door",
+  ],
+  Mitsubishi: ["Eclipse Cross", "Mirage", "Outlander", "Outlander Sport"],
+  Nissan: [
+    "Altima",
+    "Armada",
+    "Frontier",
+    "Kicks",
+    "Leaf",
+    "Maxima",
+    "Murano",
+    "Pathfinder",
+    "Rogue",
+    "Sentra",
+    "Titan",
+    "Versa",
+    "Z",
+  ],
+  Porsche: [
+    "718 Boxster",
+    "718 Cayman",
+    "911",
+    "Cayenne",
+    "Macan",
+    "Panamera",
+    "Taycan",
+  ],
+  Ram: ["1500", "2500", "3500", "ProMaster", "ProMaster City"],
+  Rivian: ["R1S", "R1T"],
+  "Rolls-Royce": ["Cullinan", "Ghost", "Phantom", "Spectre", "Wraith"],
+  Subaru: [
+    "Ascent",
+    "BRZ",
+    "Crosstrek",
+    "Forester",
+    "Impreza",
+    "Legacy",
+    "Outback",
+    "Solterra",
+    "WRX",
+  ],
+  Tesla: ["Cybertruck", "Model 3", "Model S", "Model X", "Model Y"],
+  Toyota: [
+    "4Runner",
+    "Camry",
+    "Corolla",
+    "GR86",
+    "Highlander",
+    "Land Cruiser",
+    "Prius",
+    "RAV4",
+    "Sequoia",
+    "Sienna",
+    "Supra",
+    "Tacoma",
+    "Tundra",
+    "Venza",
+  ],
+  Volkswagen: [
+    "Atlas",
+    "Atlas Cross Sport",
+    "Golf",
+    "ID.4",
+    "Jetta",
+    "Passat",
+    "Taos",
+    "Tiguan",
+  ],
+  Volvo: ["C40 Recharge", "S60", "S90", "V60", "V90", "XC40", "XC60", "XC90"],
+};
+
+const makeSelect = document.getElementById("make");
+const modelSelect = document.getElementById("model");
+
+// Populate makes (alphabetical; Other at end)
+Object.keys(CAR_DATA)
+  .sort()
+  .forEach((make) => {
+    const opt = document.createElement("option");
+    opt.value = opt.textContent = make;
+    makeSelect.appendChild(opt);
+  });
+const otherMakeOpt = document.createElement("option");
+otherMakeOpt.value = otherMakeOpt.textContent = "Other";
+makeSelect.appendChild(otherMakeOpt);
+
+makeSelect.addEventListener("change", () => {
+  modelSelect.innerHTML = '<option value="">Seleccione modelo...</option>';
+  const models = CAR_DATA[makeSelect.value];
+  if (models) {
+    models.forEach((model) => {
+      const opt = document.createElement("option");
+      opt.value = opt.textContent = model;
+      modelSelect.appendChild(opt);
+    });
+  }
+  if (makeSelect.value) {
+    const otherOpt = document.createElement("option");
+    otherOpt.value = otherOpt.textContent = "Other";
+    modelSelect.appendChild(otherOpt);
+    modelSelect.disabled = false;
+  } else {
+    modelSelect.disabled = true;
+  }
+});
+
+
+const photoPicker = document.getElementById("damage-photos");
+let selectedPhotos = [];
+const gallery = document.createElement("div");
+gallery.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:12px 0";
+const count = document.createElement("p");
+count.setAttribute("aria-live","polite");
+photoPicker.after(count,gallery);
+function renderPhotos(){
+  gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));
+  gallery.replaceChildren();
+  count.textContent = selectedPhotos.length + " / 10 fotos seleccionadas";
+  selectedPhotos.forEach((file,i)=>{
+    const tile=document.createElement("div");
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file); img.alt="Photo "+(i+1);
+    img.style.cssText="width:100%;height:100px;object-fit:cover;border-radius:8px";
+    const remove=document.createElement("button");remove.type="button";remove.textContent="Eliminar "+(i+1);
+    remove.style.cssText="width:100%;padding:8px;cursor:pointer";
+    remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};
+    tile.append(img,remove);gallery.append(tile);
+  });
+}
+photoPicker.addEventListener("change",()=>{
+  const incoming=Array.from(photoPicker.files);
+  for(const file of incoming){
+    if(selectedPhotos.length>=10)break;
+    selectedPhotos.push(file);
+  }
+  photoPicker.value="";
+  renderPhotos();
+  if(incoming.length && selectedPhotos.length===10)count.textContent+=" — límite alcanzado";
+});
+form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});
+renderPhotos();
+const yearInput=document.createElement("input");
+yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder="Ej. 1983 o 2026";yearInput.id="vehicle-year";
+const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent="Año del vehículo";
+const yearWrap=document.createElement("div");yearWrap.className="form-group";yearWrap.append(yearLabel,yearInput);
+makeSelect.closest(".form-row").before(yearWrap);
+function manualField(select,label){
+ const field=document.createElement("input");field.name=label;field.placeholder=label;field.hidden=true;field.disabled=true;select.after(field);
+ select.addEventListener("change",()=>{field.hidden=select.value!=="Other";field.disabled=field.hidden;field.required=!field.hidden;});
+ form.addEventListener("reset",()=>{field.hidden=true;field.disabled=true;field.required=false;});
+ return field;
+}
+manualField(makeSelect,"Other vehicle make");
+const manualModel=manualField(modelSelect,"Other vehicle model");
+makeSelect.addEventListener("change",()=>{manualModel.hidden=true;manualModel.disabled=true;manualModel.required=false;});
+const trim=document.createElement("input");trim.name="Vehicle Trim or Type";trim.placeholder="e.g. SE, Hybrid, SUV, Coupe (optional)";trim.id="vehicle-trim";
+const trimLabel=document.createElement("label");trimLabel.htmlFor=trim.id;trimLabel.textContent="Versión / tipo de vehículo";
+const trimWrap=document.createElement("div");trimWrap.className="form-group";trimWrap.append(trimLabel,trim);modelSelect.closest(".form-row").after(trimWrap);
+
+
+
+async function resizeEstimatePhoto(file, budget) {
+  if (file.size <= budget) return file;
+  const url = URL.createObjectURL(file);
+  const canvas = document.createElement("canvas");
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    let scale = Math.min(1, 2560 / Math.max(image.width, image.height));
+    for (let attempt = 0; attempt < 9; attempt++) {
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      context.fillStyle = "white";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.86));
+      if (!blob) throw new Error("Encoding failed");
+      if (blob.size <= budget) {
+        return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type: "image/jpeg"});
+      }
+      scale *= Math.min(0.85, Math.sqrt(budget / blob.size) * 0.94);
+    }
+    throw new Error("Photo too large");
+  } finally {
+    URL.revokeObjectURL(url);
+    canvas.width = canvas.height = 1;
+  }
+}
+
+
+let prepared=null;
+form.addEventListener("formdata",e=>{
+ (prepared||selectedPhotos).forEach((f,i)=>e.formData.append(i===0?"attachment":"attachment"+(i+1),f));
+});
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=form.querySelector('button[type="submit"]'), status=document.getElementById("photo-status");
+ if(btn.disabled)return;
+ btn.disabled=true;
+ try{
+  const files=selectedPhotos.slice();
+  prepared=files;
+  if(files.reduce((n,f)=>n+f.size,0)>9800000){
+   status.textContent="Preparando fotos…";
+   prepared=[];
+   for(const f of files)prepared.push(await resizeEstimatePhoto(f,Math.floor(9800000/files.length)));
+  }
+  status.textContent="Enviando datos. Revise la confirmación y elija una hora abajo.";
+  HTMLFormElement.prototype.submit.call(form);
+ }catch(err){status.textContent="No se pudieron preparar las fotos. Seleccione fotos JPEG más pequeñas e inténtelo de nuevo.";}
+ finally{prepared=null;btn.disabled=false;}
+});
+})();
+</script>
+</body>
+</html>
