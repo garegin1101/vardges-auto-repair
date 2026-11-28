@@ -486,6 +486,13 @@ form.addEventListener("submit", (e) => {
     valid = false;
   }
 
+  const photoInputs = Array.from(form.querySelectorAll('input[type="file"]'));
+  const photos = photoInputs.flatMap(input => Array.from(input.files));
+  if (photos.reduce((total, photo) => total + photo.size, 0) > 10000000) {
+    setFieldError(photoInputs[0], "Choose smaller photos (10 MB total), or clear the photo fields.");
+    valid = false;
+  }
+
   if (!valid) return;
 
   // Set Reply-To so the owner can reply directly to the customer with one click
