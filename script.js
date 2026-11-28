@@ -430,6 +430,59 @@ function clearFieldErrors() {
 
 let preparedPhotos = null;
 
+const photoPicker = document.getElementById("damage-photos");
+let selectedPhotos = [];
+const gallery = document.createElement("div");
+gallery.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:12px 0";
+const count = document.createElement("p");
+count.setAttribute("aria-live","polite");
+photoPicker.after(count,gallery);
+function renderPhotos(){
+  gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));
+  gallery.replaceChildren();
+  count.textContent = selectedPhotos.length + " / 10 photos selected";
+  selectedPhotos.forEach((file,i)=>{
+    const tile=document.createElement("div");
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file); img.alt="Photo "+(i+1);
+    img.style.cssText="width:100%;height:100px;object-fit:cover;border-radius:8px";
+    const remove=document.createElement("button");remove.type="button";remove.textContent="Remove "+(i+1);
+    remove.style.cssText="width:100%;padding:8px;cursor:pointer";
+    remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};
+    tile.append(img,remove);gallery.append(tile);
+  });
+}
+photoPicker.addEventListener("change",()=>{
+  const incoming=Array.from(photoPicker.files);
+  for(const file of incoming){
+    if(selectedPhotos.length>=10)break;
+    selectedPhotos.push(file);
+  }
+  photoPicker.value="";
+  renderPhotos();
+  if(incoming.length && selectedPhotos.length===10)count.textContent+=" — maximum reached";
+});
+form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});
+renderPhotos();
+const yearInput=document.createElement("input");
+yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder="e.g. 1983 or 2026";yearInput.id="vehicle-year";
+const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent="Vehicle Year";
+const yearWrap=document.createElement("div");yearWrap.className="form-group";yearWrap.append(yearLabel,yearInput);
+makeSelect.closest(".form-row").before(yearWrap);
+function manualField(select,label){
+ const field=document.createElement("input");field.name=label;field.placeholder=label;field.hidden=true;field.disabled=true;select.after(field);
+ select.addEventListener("change",()=>{field.hidden=select.value!=="Other";field.disabled=field.hidden;field.required=!field.hidden;});
+ form.addEventListener("reset",()=>{field.hidden=true;field.disabled=true;field.required=false;});
+ return field;
+}
+manualField(makeSelect,"Other vehicle make");
+const manualModel=manualField(modelSelect,"Other vehicle model");
+makeSelect.addEventListener("change",()=>{manualModel.hidden=true;manualModel.disabled=true;manualModel.required=false;});
+const trim=document.createElement("input");trim.name="Vehicle Trim or Type";trim.placeholder="e.g. SE, Hybrid, SUV, Coupe (optional)";trim.id="vehicle-trim";
+const trimLabel=document.createElement("label");trimLabel.htmlFor=trim.id;trimLabel.textContent="Vehicle Trim / Type";
+const trimWrap=document.createElement("div");trimWrap.className="form-group";trimWrap.append(trimLabel,trim);modelSelect.closest(".form-row").after(trimWrap);
+
+
 async function resizeEstimatePhoto(file, budget) {
   if (file.size <= budget) return file;
   const url = URL.createObjectURL(file);
@@ -461,7 +514,7 @@ async function resizeEstimatePhoto(file, budget) {
 }
 
 form.addEventListener("formdata", (event) => {
-  const photos = preparedPhotos || document.getElementById("damage-photos").files;
+  const photos = preparedPhotos || selectedPhotos;
   event.formData.delete("attachment[]");
   Array.from(photos).forEach((photo, index) => {
     const field = index === 0 ? "attachment" : "attachment" + (index + 1);
@@ -476,7 +529,7 @@ form.addEventListener("submit", async (e) => {
   clearFieldErrors();
 
   // Required fields
-  const required = form.querySelectorAll("[required]");
+  const required = form.querySelectorAll("[required]:not(:disabled)");
   required.forEach((field) => {
     if (!field.value.trim()) {
       const label = form.querySelector(`label[for="${field.id}"]`);
@@ -536,7 +589,7 @@ form.addEventListener("submit", async (e) => {
   if (submitBtn.disabled) return;
   submitBtn.disabled = true;
   const picker = document.getElementById("damage-photos");
-  const files = Array.from(picker.files);
+  const files = selectedPhotos.slice();
   if (files.reduce((sum, file) => sum + file.size, 0) > 10000000) {
     submitBtn.textContent = "Preparing photos…";
     picker.disabled = true;
