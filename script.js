@@ -428,8 +428,40 @@ function clearFieldErrors() {
   form.querySelectorAll(".field-error").forEach((el) => el.remove());
 }
 
+let preparedPhotos = null;
+
+async function resizeEstimatePhoto(file, budget) {
+  if (file.size <= budget) return file;
+  const url = URL.createObjectURL(file);
+  const canvas = document.createElement("canvas");
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    let scale = Math.min(1, 2560 / Math.max(image.width, image.height));
+    for (let attempt = 0; attempt < 9; attempt++) {
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      context.fillStyle = "white";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.86));
+      if (!blob) throw new Error("Encoding failed");
+      if (blob.size <= budget) {
+        return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type: "image/jpeg"});
+      }
+      scale *= Math.min(0.85, Math.sqrt(budget / blob.size) * 0.94);
+    }
+    throw new Error("Photo too large");
+  } finally {
+    URL.revokeObjectURL(url);
+    canvas.width = canvas.height = 1;
+  }
+}
+
 form.addEventListener("formdata", (event) => {
-  const photos = document.getElementById("damage-photos").files;
+  const photos = preparedPhotos || document.getElementById("damage-photos").files;
   event.formData.delete("attachment[]");
   Array.from(photos).forEach((photo, index) => {
     const field = index === 0 ? "attachment" : "attachment" + (index + 1);
@@ -437,7 +469,7 @@ form.addEventListener("formdata", (event) => {
   });
 });
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let valid = true;
 
@@ -495,24 +527,38 @@ form.addEventListener("submit", (e) => {
     valid = false;
   }
 
-  const photoInputs = Array.from(form.querySelectorAll('input[type="file"]'));
-  const photos = photoInputs.flatMap(input => Array.from(input.files));
-  if (photos.reduce((total, photo) => total + photo.size, 0) > 10000000) {
-    setFieldError(photoInputs[0], "Choose smaller photos (10 MB total), or clear the photo fields.");
-    valid = false;
-  }
-
   if (!valid) return;
 
   // Set Reply-To so the owner can reply directly to the customer with one click
   document.getElementById("_replyto").value = emailField.value;
 
   const submitBtn = form.querySelector('[type="submit"]');
+  if (submitBtn.disabled) return;
   submitBtn.disabled = true;
+  const picker = document.getElementById("damage-photos");
+  const files = Array.from(picker.files);
+  if (files.reduce((sum, file) => sum + file.size, 0) > 10000000) {
+    submitBtn.textContent = "Preparing photos…";
+    picker.disabled = true;
+    preparedPhotos = [];
+    try {
+      const budget = Math.floor(9800000 / files.length);
+      for (const file of files) preparedPhotos.push(await resizeEstimatePhoto(file, budget));
+    } catch {
+      preparedPhotos = null;
+      setFieldError(picker, "Your browser could not resize these photos. Choose fewer photos or smaller JPEG copies.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Request";
+      return;
+    } finally {
+      picker.disabled = false;
+    }
+  }
   submitBtn.textContent = "Sending…";
 
   // POST into the hidden iframe — owner notification via FormSubmit
   form.submit();
+  preparedPhotos = null;
 
   // Send customer confirmation via Google Apps Script (fire-and-forget)
   const fnameVal = form.querySelector("#fname").value.trim();
