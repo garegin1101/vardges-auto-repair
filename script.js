@@ -428,6 +428,15 @@ function clearFieldErrors() {
   form.querySelectorAll(".field-error").forEach((el) => el.remove());
 }
 
+form.addEventListener("formdata", (event) => {
+  const photos = document.getElementById("damage-photos").files;
+  event.formData.delete("attachment[]");
+  Array.from(photos).forEach((photo, index) => {
+    const field = index === 0 ? "attachment" : "attachment" + (index + 1);
+    event.formData.append(field, photo);
+  });
+});
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   let valid = true;
