@@ -405,6 +405,7 @@
         <form class="contact-form" id="contact-form"
               method="POST"
               action="https://formsubmit.co/Starlinecollisioncenter@gmail.com"
+              enctype="multipart/form-data"
               target="fs-iframe"
               novalidate>
           <!-- FormSubmit config -->
@@ -467,6 +468,12 @@
             <label for="message">Message</label>
             <textarea id="message" name="Message" rows="4" placeholder="Describe your vehicle's damage or any questions you have..."></textarea>
           </div>
+          <fieldset class="form-group">
+            <legend>Damage photos (optional)</legend>
+            <p id="photo-help">Include a vehicle overview and close-ups of each damaged area. Select several photos (10 MB total), or send without photos.</p>
+            <label for="damage-photos">Choose photos</label>
+            <input id="damage-photos" type="file" multiple name="attachment[]" accept="image/*,.heic,.heif" aria-describedby="photo-help" />
+          </fieldset>
           <button type="submit" class="btn btn-gold btn-full">Send Request</button>
           <div class="form-success" id="form-success">&#10004; Thank you! We'll be in touch shortly.</div>
         </form>
