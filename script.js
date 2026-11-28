@@ -18,7 +18,6 @@ const navLinks = document.getElementById("nav-links");
 function closeMenu() {
   navLinks.classList.remove("open");
   hamburger.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("menu-open");
   const bars = hamburger.querySelectorAll("span");
   bars[0].style.transform = "";
   bars[1].style.opacity = "";
@@ -28,7 +27,6 @@ function closeMenu() {
 function openMenu() {
   navLinks.classList.add("open");
   hamburger.setAttribute("aria-expanded", "true");
-  document.body.classList.add("menu-open");
   const bars = hamburger.querySelectorAll("span");
   bars[0].style.transform = "translateY(7px) rotate(45deg)";
   bars[1].style.opacity = "0";
@@ -44,14 +42,17 @@ navLinks.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 
-// Close when tapping the dark overlay background (not a link)
-navLinks.addEventListener("click", (e) => {
-  if (e.target === navLinks) closeMenu();
+document.addEventListener("click", (event) => {
+  if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+    closeMenu();
+  }
 });
 
-// Close on ESC key
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeMenu();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    closeMenu();
+    hamburger.focus();
+  }
 });
 
 // ── Scroll-reveal (fade-up) ───────────────────────────────
@@ -589,3 +590,28 @@ window.addEventListener(
     marquee.style.animationDuration = "120s";
   }
 })();
+
+// Promote Apple Maps on Apple devices and Google Maps everywhere else.
+const appleDirections = document.getElementById("apple-directions");
+const googleDirections = document.getElementById("google-directions");
+
+if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+  appleDirections.classList.replace("btn-outline", "btn-gold");
+  googleDirections.classList.replace("btn-gold", "btn-outline");
+} else {
+  appleDirections.before(googleDirections);
+}
+
+// Load the reviews feed independently of the Google Maps fallback link.
+if (document.getElementById("google-reviews-feed")) {
+  const reviewsScript = document.createElement("script");
+  reviewsScript.src = "https://elfsightcdn.com/platform.js";
+  reviewsScript.async = true;
+  reviewsScript.addEventListener("error", () => {
+    const fallbackScript = document.createElement("script");
+    fallbackScript.src = "https://static.elfsight.com/platform/platform.js";
+    fallbackScript.async = true;
+    document.head.append(fallbackScript);
+  }, { once: true });
+  document.head.append(reviewsScript);
+}
