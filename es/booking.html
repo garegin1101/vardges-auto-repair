@@ -487,9 +487,6 @@ function manualField(select,label){
 manualField(makeSelect,"Other vehicle make");
 const manualModel=manualField(modelSelect,"Other vehicle model");
 makeSelect.addEventListener("change",()=>{manualModel.hidden=true;manualModel.disabled=true;manualModel.required=false;});
-const trim=document.createElement("input");trim.name="Vehicle Trim or Type";trim.placeholder="e.g. SE, Hybrid, SUV, Coupe (optional)";trim.id="vehicle-trim";
-const trimLabel=document.createElement("label");trimLabel.htmlFor=trim.id;trimLabel.textContent="Versión / tipo de vehículo";
-const trimWrap=document.createElement("div");trimWrap.className="form-group";trimWrap.append(trimLabel,trim);modelSelect.closest(".form-row").after(trimWrap);
 
 
 
