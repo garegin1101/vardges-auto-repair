@@ -58,54 +58,6 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: fab-pulse 2.5s infinite;
 }
-.fab-estimate {
-  position: fixed;
-  right: 28px;
-  bottom: 98px;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 11px;
-  border: 1px solid #d4af37;
-  border-radius: 999px;
-  background: #171717;
-  color: #f3d476;
-  font-size: 0.875rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.fab-estimate:hover { background: #292317; }
-.fab-estimate:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.fab-estimate-icon {
-  position: relative;
-  width: 13px;
-  height: 17px;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-}
-.fab-estimate-icon::after {
-  position: absolute;
-  content: "";
-  top: 4px;
-  left: 2px;
-  width: 6px;
-  height: 1px;
-  background: currentColor;
-  box-shadow: 0 3px currentColor, 0 6px currentColor;
-}
-#contact-form { scroll-margin-top: 80px; }
-
-@media (max-width: 480px) {
-  .fab-estimate {
-    right: 12px;
-    bottom: 70px;
-    right: calc(12px + env(safe-area-inset-right));
-    bottom: calc(70px + env(safe-area-inset-bottom));
-  }
-}
-
 .fab-call svg {
   width: 26px;
   height: 26px;
