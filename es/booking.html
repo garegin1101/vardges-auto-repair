@@ -7,7 +7,7 @@
   <meta name="description" content="Reserve una cita para un estimado, inspección o reparación de su vehículo en Los Ángeles." />
   <link rel="canonical" href="https://starlinecollision.com/es/booking.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../style.css?v=mobile-fit-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <style>
@@ -54,7 +54,7 @@
     }
   </style>
 <link rel="alternate" hreflang="en-US" href="https://starlinecollision.com/booking.html"><link rel="alternate" hreflang="es-US" href="https://starlinecollision.com/es/booking.html"><script src="/vendor/jszip.min.js" defer></script>
-<script src="/photo-attachment.js" defer></script>
+<script src="/photo-attachment.js?v=mobile-fit-1" defer></script>
 </head>
 <body>
   <div class="booking-page">
@@ -448,7 +448,7 @@ count.setAttribute("aria-live","polite");
 photoPicker.after(count,gallery);
 function renderPhotos(){
   gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));
-  gallery.replaceChildren();
+  gallery.textContent = "";
   count.textContent = selectedPhotos.length + " / 10 fotos seleccionadas";
   selectedPhotos.forEach((file,i)=>{
     const tile=document.createElement("div");

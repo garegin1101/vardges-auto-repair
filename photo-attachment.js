@@ -13,7 +13,7 @@ async function preparePhotoAttachment(files, resizePhoto) {
 
   const archive = new JSZip();
   for (const [index, photo] of photos.entries()) {
-    const extension = photo.name.match(/\.[a-z0-9]+$/i)?.[0] || '';
+    const extension = (photo.name.match(/\.[a-z0-9]+$/i) || [''])[0];
     const number = String(index + 1).padStart(2, '0');
     archive.file('damage-photo-' + number + extension.toLowerCase(), await photo.arrayBuffer());
   }

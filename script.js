@@ -67,20 +67,22 @@ if (hamburger && navLinks) {
 const fadeEls = document.querySelectorAll(
   ".service-card, .feature, .stat-card, .about-text, .section-header, .contact-info, .contact-form-wrap",
 );
-fadeEls.forEach((el) => el.classList.add("fade-up"));
+if ("IntersectionObserver" in window) {
+  fadeEls.forEach((el) => el.classList.add("fade-up"));
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 },
-);
-fadeEls.forEach((el) => observer.observe(el));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  fadeEls.forEach((el) => observer.observe(el));
+}
 
 // ── Vehicle Make / Model dropdowns ───────────────────────
 const CAR_DATA = {
@@ -369,7 +371,8 @@ otherMakeOpt.textContent = copy("Other", "Otra marca");
 makeSelect.appendChild(otherMakeOpt);
 
 makeSelect.addEventListener("change", () => {
-  modelSelect.replaceChildren(new Option(copy("Select model...", "Seleccione modelo…"), ""));
+  modelSelect.options.length = 0;
+  modelSelect.add(new Option(copy("Select model...", "Seleccione modelo…"), ""));
   const models = CAR_DATA[makeSelect.value];
   if (models) {
     models.forEach((model) => {
@@ -451,7 +454,7 @@ const gallery=document.createElement("div");gallery.style.cssText="display:grid;
 const count=document.createElement("p");count.setAttribute("aria-live","polite");count.style.cssText="font-size:12px;margin:6px 0";
 photoPicker.after(camera,actions,count,gallery);
 function renderPhotos(){
- gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));gallery.replaceChildren();
+ gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));gallery.textContent="";
  count.textContent=selectedPhotos.length+copy(" / 10 photos selected", " / 10 fotos seleccionadas");take.disabled=add.disabled=selectedPhotos.length>=10;
  selectedPhotos.forEach((file,i)=>{
  const tile=document.createElement("div");tile.style.cssText="position:relative;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:8px";
@@ -481,7 +484,7 @@ function finishGuide(){stopCamera();if(guide.open)guide.close();renderPhotos();}
 guide.addEventListener("close",stopCamera);guide.addEventListener("cancel",stopCamera);
 guide.querySelector("[data-finish]").onclick=finishGuide;
 guide.querySelector("[data-skip]").onclick=()=>{if(++step>=guideSteps.length)finishGuide();else updateGuide();};
-take.onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!guide.showModal){camera.click();return;}step=0;updateGuide();status.textContent=copy("Opening camera…", "Abriendo la cámara…");shot.disabled=true;guide.showModal();const token=++session;try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false});if(token!==session){media.getTracks().forEach(t=>t.stop());return;}stream=media;video.srcObject=stream;await video.play();if(token!==session)return;shot.disabled=false;status.textContent="";}catch(e){if(token!==session)return;status.textContent=copy("Camera unavailable. Finish and use Add Photos, or use the phone camera below.", "La cámara no está disponible. Agregue fotos o abra la cámara del teléfono.");shot.disabled=false;shot.textContent=copy("Open phone camera", "Abrir cámara del teléfono");}};
+take.onclick=async()=>{if((!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)||!guide.showModal){camera.click();return;}step=0;updateGuide();status.textContent=copy("Opening camera…", "Abriendo la cámara…");shot.disabled=true;guide.showModal();const token=++session;try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false});if(token!==session){media.getTracks().forEach(t=>t.stop());return;}stream=media;video.srcObject=stream;await video.play();if(token!==session)return;shot.disabled=false;status.textContent="";}catch(e){if(token!==session)return;status.textContent=copy("Camera unavailable. Finish and use Add Photos, or use the phone camera below.", "La cámara no está disponible. Agregue fotos o abra la cámara del teléfono.");shot.disabled=false;shot.textContent=copy("Open phone camera", "Abrir cámara del teléfono");}};
 shot.onclick=()=>{if(!stream){finishGuide();camera.click();return;}if(!video.videoWidth||selectedPhotos.length>=10)return;shot.disabled=true;const token=session;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{if(token!==session)return;shot.disabled=false;if(!blob){status.textContent=copy("Please try again.", "Intente de nuevo.");return;}selectedPhotos.push(new File([blob],"damage-"+(selectedPhotos.length+1)+".jpg",{type:"image/jpeg"}));renderPhotos();if(++step>=guideSteps.length||selectedPhotos.length>=10)finishGuide();else updateGuide();},"image/jpeg",.85);};
 guide.addEventListener("close",()=>{shot.textContent=copy("📷 Capture", "📷 Capturar");});
 window.addEventListener("pagehide",stopCamera);
@@ -629,7 +632,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(anchor.getAttribute("href"));
     if (target) {
       e.preventDefault();
-      const offset = (navbar?.offsetHeight ?? 0) + 8;
+      const offset = (navbar ? navbar.offsetHeight : 0) + 8;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
     }
