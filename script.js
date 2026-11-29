@@ -543,6 +543,47 @@ form.addEventListener("formdata", (event) => {
   if (photoAttachment) event.formData.append("attachment", photoAttachment);
 });
 
+const emailField = form.querySelector("#email");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailTypos = {
+  "gmial.com": "gmail.com",
+  "gmai.com": "gmail.com",
+  "gamil.com": "gmail.com",
+  "yaho.com": "yahoo.com",
+  "hotnail.com": "hotmail.com",
+  "outlok.com": "outlook.com",
+};
+let mailCheck;
+
+function checkEmailDomain(address) {
+  const domain = address.slice(address.lastIndexOf("@") + 1).toLowerCase();
+  const suggestion = Object.prototype.hasOwnProperty.call(emailTypos, domain) && emailTypos[domain];
+  if (suggestion) return Promise.resolve(copy(
+    `Did you mean ${suggestion}? Please check your email address.`,
+    `¿Quiso decir ${suggestion}? Revise su correo electrónico.`,
+  ));
+  if (mailCheck && mailCheck.domain === domain) return mailCheck.result;
+  const result = Promise.race([
+    fetch("/api/email-domain?domain=" + encodeURIComponent(domain))
+      .then(response => response.json())
+      .then(data => data.status === "no-mail" ? copy(
+        "This email domain does not accept mail. Please check your address.",
+        "Este dominio no recibe correo. Revise su dirección.",
+      ) : "")
+      .catch(() => ""),
+    new Promise(resolve => setTimeout(() => resolve(""), 1500)),
+  ]);
+  mailCheck = { domain, result };
+  return result;
+}
+
+emailField.addEventListener("blur", async () => {
+  const address = emailField.value.trim();
+  if (!emailPattern.test(address)) return;
+  const error = await checkEmailDomain(address);
+  if (error && emailField.value.trim() === address) setFieldError(emailField, error);
+});
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let valid = true;
@@ -563,11 +604,8 @@ form.addEventListener("submit", async (e) => {
   });
 
   // Email format
-  const emailField = form.querySelector("#email");
-  if (
-    emailField.value &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)
-  ) {
+  const address = emailField.value.trim();
+  if (address && !emailPattern.test(address)) {
     setFieldError(
       emailField,
       copy("Please enter a valid email address (e.g. john@example.com).", "Ingrese un correo electrónico válido."),
@@ -612,6 +650,17 @@ form.addEventListener("submit", async (e) => {
   const originalLabel = submitBtn.textContent;
   submitBtn.textContent = spanish ? "Preparando fotos…" : "Preparing photos…";
   try {
+    const emailError = await checkEmailDomain(address);
+    if (emailField.value.trim() !== address) {
+      setFieldError(emailField, copy("Check the updated email and submit again.", "Revise el correo actualizado y vuelva a enviar."));
+      return;
+    }
+    if (emailError) {
+      setFieldError(emailField, emailError);
+      emailField.focus();
+      return;
+    }
+    emailField.value = address;
     photoAttachment = await preparePhotoAttachment(selectedPhotos.slice(), resizeEstimatePhoto);
     // The standard FormSubmit POST handles file uploads and shows its response.
     HTMLFormElement.prototype.submit.call(form);
