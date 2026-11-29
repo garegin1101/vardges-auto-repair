@@ -2,6 +2,9 @@
    SCRIPT.JS – Starline Collision Center
 ============================================================ */
 
+const spanish = document.documentElement.lang.startsWith("es");
+const copy = (english, spanishText) => spanish ? spanishText : english;
+
 // ── Year ──────────────────────────────────────────────────
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
@@ -361,11 +364,12 @@ Object.keys(CAR_DATA)
     makeSelect.appendChild(opt);
   });
 const otherMakeOpt = document.createElement("option");
-otherMakeOpt.value = otherMakeOpt.textContent = "Other";
+otherMakeOpt.value = "Other";
+otherMakeOpt.textContent = copy("Other", "Otra marca");
 makeSelect.appendChild(otherMakeOpt);
 
 makeSelect.addEventListener("change", () => {
-  modelSelect.innerHTML = '<option value="">Select model...</option>';
+  modelSelect.replaceChildren(new Option(copy("Select model...", "Seleccione modelo…"), ""));
   const models = CAR_DATA[makeSelect.value];
   if (models) {
     models.forEach((model) => {
@@ -376,7 +380,8 @@ makeSelect.addEventListener("change", () => {
   }
   if (makeSelect.value) {
     const otherOpt = document.createElement("option");
-    otherOpt.value = otherOpt.textContent = "Other";
+    otherOpt.value = "Other";
+    otherOpt.textContent = copy("Other", "Otro modelo");
     modelSelect.appendChild(otherOpt);
     modelSelect.disabled = false;
   } else {
@@ -441,48 +446,53 @@ photoPicker.hidden=true;photoPicker.style.display="none";camera.style.display="n
 const oldLabel=document.querySelector('label[for="damage-photos"]');if(oldLabel)oldLabel.hidden=true;
 const actions=document.createElement("div");actions.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0";
 function photoButton(label,picker){const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.style.cssText="padding:12px 6px;border:1px solid #d4af37;border-radius:8px;background:#211e16;color:#f3c45f;font-size:14px;font-weight:600;cursor:pointer";btn.onclick=()=>picker.click();actions.append(btn);return btn;}
-const take=photoButton("📷 Take Photo",camera),add=photoButton("+ Add Photos",photoPicker);
+const take=photoButton(copy("📷 Take Photo", "📷 Tomar foto"),camera),add=photoButton(copy("+ Add Photos", "+ Agregar fotos"),photoPicker);
 const gallery=document.createElement("div");gallery.style.cssText="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0";
 const count=document.createElement("p");count.setAttribute("aria-live","polite");count.style.cssText="font-size:12px;margin:6px 0";
 photoPicker.after(camera,actions,count,gallery);
 function renderPhotos(){
  gallery.querySelectorAll("img").forEach(img=>URL.revokeObjectURL(img.src));gallery.replaceChildren();
- count.textContent=selectedPhotos.length+" / 10 photos selected";take.disabled=add.disabled=selectedPhotos.length>=10;
+ count.textContent=selectedPhotos.length+copy(" / 10 photos selected", " / 10 fotos seleccionadas");take.disabled=add.disabled=selectedPhotos.length>=10;
  selectedPhotos.forEach((file,i)=>{
  const tile=document.createElement("div");tile.style.cssText="position:relative;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:8px";
- const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Photo "+(i+1);img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
- const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove photo "+(i+1));remove.style.cssText="position:absolute;top:4px;right:4px;width:30px;height:30px;border:1px solid #fff;border-radius:50%;background:#111d;color:white;font-size:22px;line-height:1;padding:0;cursor:pointer";remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};tile.append(img,remove);gallery.append(tile);
+ const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt=copy("Photo ", "Foto ")+(i+1);img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
+ const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label",copy("Remove photo ", "Eliminar foto ")+(i+1));remove.style.cssText="position:absolute;top:4px;right:4px;width:30px;height:30px;border:1px solid #fff;border-radius:50%;background:#111d;color:white;font-size:22px;line-height:1;padding:0;cursor:pointer";remove.onclick=()=>{selectedPhotos.splice(i,1);renderPhotos();};tile.append(img,remove);gallery.append(tile);
  });
 }
 function collect(picker){for(const file of Array.from(picker.files)){if(selectedPhotos.length>=10)break;selectedPhotos.push(file);}picker.value="";renderPhotos();}
 photoPicker.addEventListener("change",()=>collect(photoPicker));camera.addEventListener("change",()=>collect(camera));
 form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});renderPhotos();
 
-const guideSteps=["Front view","Rear view","Driver side","Passenger side","VIN door sticker","Damage overview","Damage close-up","Additional damage","Additional damage","Additional damage"];
+const guideSteps=spanish ? ["Vista delantera","Vista trasera","Lado del conductor","Lado del pasajero","Etiqueta del VIN","Vista general de los daños","Detalle de los daños","Daño adicional","Daño adicional","Daño adicional"] : ["Front view","Rear view","Driver side","Passenger side","VIN door sticker","Damage overview","Damage close-up","Additional damage","Additional damage","Additional damage"];
 const guide=document.createElement("dialog");guide.style.cssText="width:min(94vw,520px);max-height:92vh;background:#171717;color:white;border:1px solid #d4af37;border-radius:14px;padding:14px;box-sizing:border-box";
 guide.innerHTML='<p style="color:#d4af37;font-weight:bold" data-step></p><p data-hint></p><video autoplay muted playsinline style="width:100%;max-height:50vh;background:#222;border-radius:8px"></video><p role="status" data-status></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" data-shot>📷 Capture</button><button type="button" data-skip>Skip</button><button type="button" data-finish>Finish</button></div>';
 document.body.append(guide);
 guide.querySelectorAll("button").forEach(b=>b.style.cssText="flex:1;padding:14px 8px;border:1px solid #d4af37;border-radius:8px;background:#252018;color:#f3c45f;font-size:15px");
+if (spanish) {
+  guide.querySelector("[data-shot]").textContent = "📷 Capturar";
+  guide.querySelector("[data-skip]").textContent = "Omitir";
+  guide.querySelector("[data-finish]").textContent = "Finalizar";
+}
 const video=guide.querySelector("video"),shot=guide.querySelector("[data-shot]"),status=guide.querySelector("[data-status]");
 let stream=null,step=0,session=0;
 function stopCamera(){session++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;}
-function updateGuide(){guide.querySelector("[data-step]").textContent=guideSteps[step]+" · "+selectedPhotos.length+"/10 captured";guide.querySelector("[data-hint]").textContent=step<4?"Keep the entire vehicle visible in the frame.":step===4?"Photograph the VIN label inside the driver door.":"Show the damaged area clearly in good light.";}
+function updateGuide(){guide.querySelector("[data-step]").textContent=guideSteps[step]+" · "+selectedPhotos.length+copy("/10 captured", "/10 tomadas");guide.querySelector("[data-hint]").textContent=step<4?copy("Keep the entire vehicle visible in the frame.", "Mantenga todo el vehículo dentro del encuadre."):step===4?copy("Photograph the VIN label inside the driver door.", "Fotografíe la etiqueta del VIN dentro de la puerta del conductor."):copy("Show the damaged area clearly in good light.", "Muestre el área dañada con buena iluminación.");}
 function finishGuide(){stopCamera();if(guide.open)guide.close();renderPhotos();}
 guide.addEventListener("close",stopCamera);guide.addEventListener("cancel",stopCamera);
 guide.querySelector("[data-finish]").onclick=finishGuide;
 guide.querySelector("[data-skip]").onclick=()=>{if(++step>=guideSteps.length)finishGuide();else updateGuide();};
-take.onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!guide.showModal){camera.click();return;}step=0;updateGuide();status.textContent="Opening camera…";shot.disabled=true;guide.showModal();const token=++session;try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false});if(token!==session){media.getTracks().forEach(t=>t.stop());return;}stream=media;video.srcObject=stream;await video.play();if(token!==session)return;shot.disabled=false;status.textContent="";}catch(e){if(token!==session)return;status.textContent="Camera unavailable. Finish and use Add Photos, or use the phone camera below.";shot.disabled=false;shot.textContent="Open phone camera";}};
-shot.onclick=()=>{if(!stream){finishGuide();camera.click();return;}if(!video.videoWidth||selectedPhotos.length>=10)return;shot.disabled=true;const token=session;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{if(token!==session)return;shot.disabled=false;if(!blob){status.textContent="Please try again.";return;}selectedPhotos.push(new File([blob],"damage-"+(selectedPhotos.length+1)+".jpg",{type:"image/jpeg"}));renderPhotos();if(++step>=guideSteps.length||selectedPhotos.length>=10)finishGuide();else updateGuide();},"image/jpeg",.85);};
-guide.addEventListener("close",()=>{shot.textContent="📷 Capture";});
+take.onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!guide.showModal){camera.click();return;}step=0;updateGuide();status.textContent=copy("Opening camera…", "Abriendo la cámara…");shot.disabled=true;guide.showModal();const token=++session;try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false});if(token!==session){media.getTracks().forEach(t=>t.stop());return;}stream=media;video.srcObject=stream;await video.play();if(token!==session)return;shot.disabled=false;status.textContent="";}catch(e){if(token!==session)return;status.textContent=copy("Camera unavailable. Finish and use Add Photos, or use the phone camera below.", "La cámara no está disponible. Agregue fotos o abra la cámara del teléfono.");shot.disabled=false;shot.textContent=copy("Open phone camera", "Abrir cámara del teléfono");}};
+shot.onclick=()=>{if(!stream){finishGuide();camera.click();return;}if(!video.videoWidth||selectedPhotos.length>=10)return;shot.disabled=true;const token=session;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{if(token!==session)return;shot.disabled=false;if(!blob){status.textContent=copy("Please try again.", "Intente de nuevo.");return;}selectedPhotos.push(new File([blob],"damage-"+(selectedPhotos.length+1)+".jpg",{type:"image/jpeg"}));renderPhotos();if(++step>=guideSteps.length||selectedPhotos.length>=10)finishGuide();else updateGuide();},"image/jpeg",.85);};
+guide.addEventListener("close",()=>{shot.textContent=copy("📷 Capture", "📷 Capturar");});
 window.addEventListener("pagehide",stopCamera);
 
 const yearInput=document.createElement("input");
-yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder="e.g. 1983 or 2026";yearInput.id="vehicle-year";
-const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent="Vehicle Year";
+yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder=copy("e.g. 1983 or 2026", "Ej.: 1983 o 2026");yearInput.id="vehicle-year";
+const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent=copy("Vehicle Year", "Año del vehículo");
 const yearWrap=document.createElement("div");yearWrap.className="form-group";yearWrap.append(yearLabel,yearInput);
 makeSelect.closest(".form-row").before(yearWrap);
 function manualField(select,label){
- const field=document.createElement("input");field.name=label;field.placeholder=label;field.hidden=true;field.disabled=true;select.after(field);
+ const field=document.createElement("input");field.name=label;field.placeholder=copy(label, label === "Other vehicle make" ? "Otra marca del vehículo" : "Otro modelo del vehículo");field.hidden=true;field.disabled=true;select.after(field);
  select.addEventListener("change",()=>{field.hidden=select.value!=="Other";field.disabled=field.hidden;field.required=!field.hidden;});
  form.addEventListener("reset",()=>{field.hidden=true;field.disabled=true;field.required=false;});
  return field;
@@ -490,8 +500,8 @@ function manualField(select,label){
 manualField(makeSelect,"Other vehicle make");
 const manualModel=manualField(modelSelect,"Other vehicle model");
 makeSelect.addEventListener("change",()=>{manualModel.hidden=true;manualModel.disabled=true;manualModel.required=false;});
-const trim=document.createElement("input");trim.name="Vehicle Trim or Type";trim.placeholder="e.g. SE, Hybrid, SUV, Coupe (optional)";trim.id="vehicle-trim";
-const trimLabel=document.createElement("label");trimLabel.htmlFor=trim.id;trimLabel.textContent="Vehicle Trim / Type";
+const trim=document.createElement("input");trim.name="Vehicle Trim or Type";trim.placeholder=copy("e.g. SE, Hybrid, SUV, Coupe (optional)", "Ej.: SE, híbrido, SUV o cupé (opcional)");trim.id="vehicle-trim";
+const trimLabel=document.createElement("label");trimLabel.htmlFor=trim.id;trimLabel.textContent=copy("Vehicle Trim / Type", "Versión o tipo de vehículo");
 const trimWrap=document.createElement("div");trimWrap.className="form-group";trimWrap.append(trimLabel,trim);modelSelect.closest(".form-row").after(trimWrap);
 
 
@@ -544,7 +554,7 @@ form.addEventListener("submit", async (e) => {
       const name = label
         ? label.textContent.replace(" *", "").trim()
         : "This field";
-      setFieldError(field, `${name} is required.`);
+      setFieldError(field, copy(`${name} is required.`, `Complete el campo: ${name}.`));
       valid = false;
     }
   });
@@ -557,7 +567,7 @@ form.addEventListener("submit", async (e) => {
   ) {
     setFieldError(
       emailField,
-      "Please enter a valid email address (e.g. john@example.com).",
+      copy("Please enter a valid email address (e.g. john@example.com).", "Ingrese un correo electrónico válido."),
     );
     valid = false;
   }
@@ -566,7 +576,7 @@ form.addEventListener("submit", async (e) => {
   const phoneField = form.querySelector("#phone");
   const phoneDigits = phoneField.value.replace(/\D/g, "");
   if (phoneField.value && phoneDigits.length !== 10) {
-    setFieldError(phoneField, "Please enter a complete 10-digit phone number.");
+    setFieldError(phoneField, copy("Please enter a complete 10-digit phone number.", "Ingrese un número de teléfono de 10 dígitos."));
     valid = false;
   } else if (
     !phoneField.value.trim() &&
@@ -583,7 +593,7 @@ form.addEventListener("submit", async (e) => {
   ) {
     setFieldError(
       vinField,
-      "VIN must be exactly 17 characters (letters and digits, excluding I, O, Q).",
+      copy("VIN must be exactly 17 characters (letters and digits, excluding I, O, Q).", "El VIN debe tener 17 caracteres, sin las letras I, O ni Q."),
     );
     valid = false;
   }
@@ -597,7 +607,6 @@ form.addEventListener("submit", async (e) => {
   if (submitBtn.disabled) return;
   submitBtn.disabled = true;
   const originalLabel = submitBtn.textContent;
-  const spanish = document.documentElement.lang.startsWith("es");
   submitBtn.textContent = spanish ? "Preparando fotos…" : "Preparing photos…";
   try {
     photoAttachment = await preparePhotoAttachment(selectedPhotos.slice(), resizeEstimatePhoto);
@@ -620,7 +629,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(anchor.getAttribute("href"));
     if (target) {
       e.preventDefault();
-      const offset = navbar.offsetHeight + 8;
+      const offset = (navbar?.offsetHeight ?? 0) + 8;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
     }
