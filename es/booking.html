@@ -53,7 +53,9 @@
       .booking-pending { padding: 32px 20px; }
     }
   </style>
-<link rel="alternate" hreflang="en-US" href="https://starlinecollision.com/booking.html"><link rel="alternate" hreflang="es-US" href="https://starlinecollision.com/es/booking.html"></head>
+<link rel="alternate" hreflang="en-US" href="https://starlinecollision.com/booking.html"><link rel="alternate" hreflang="es-US" href="https://starlinecollision.com/es/booking.html"><script src="/vendor/jszip.min.js" defer></script>
+<script src="/photo-attachment.js" defer></script>
+</head>
 <body>
   <div class="booking-page">
     <div class="topbar">
@@ -522,9 +524,9 @@ async function resizeEstimatePhoto(file, budget) {
 }
 
 
-let prepared=null;
+let photoAttachment = null;
 form.addEventListener("formdata",e=>{
- (prepared||selectedPhotos).forEach((f,i)=>e.formData.append(i===0?"attachment":"attachment"+(i+1),f));
+ if (photoAttachment) e.formData.append("attachment", photoAttachment);
 });
 form.addEventListener("submit",async e=>{
  e.preventDefault();
@@ -532,17 +534,12 @@ form.addEventListener("submit",async e=>{
  if(btn.disabled)return;
  btn.disabled=true;
  try{
-  const files=selectedPhotos.slice();
-  prepared=files;
-  if(files.reduce((n,f)=>n+f.size,0)>9800000){
-   status.textContent="Preparando fotos…";
-   prepared=[];
-   for(const f of files)prepared.push(await resizeEstimatePhoto(f,Math.floor(9800000/files.length)));
-  }
+  status.textContent="Preparando fotos…";
+  photoAttachment = await preparePhotoAttachment(selectedPhotos.slice(), resizeEstimatePhoto);
   status.textContent="Enviando datos. Revise la confirmación y elija una hora abajo.";
   HTMLFormElement.prototype.submit.call(form);
  }catch(err){status.textContent="No se pudieron preparar las fotos. Seleccione fotos JPEG más pequeñas e inténtelo de nuevo.";}
- finally{prepared=null;btn.disabled=false;}
+ finally{photoAttachment=null;btn.disabled=false;}
 });
 })();
 </script>

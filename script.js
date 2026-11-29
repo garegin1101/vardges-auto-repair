@@ -433,7 +433,7 @@ function clearFieldErrors() {
   form.querySelectorAll(".field-error").forEach((el) => el.remove());
 }
 
-let preparedPhotos = null;
+let photoAttachment = null;
 
 const photoPicker = document.getElementById("damage-photos");
 let selectedPhotos = [];
@@ -527,13 +527,8 @@ async function resizeEstimatePhoto(file, budget) {
 }
 
 form.addEventListener("formdata", (event) => {
-  const photos = preparedPhotos || selectedPhotos;
   event.formData.delete("attachment[]");
-  Array.from(photos).forEach((photo, index) => {
-    const field = index === 0 ? "attachment" : "attachment" + (index + 1);
-    const ext = (photo.name.match(/\.[a-z0-9]+$/i)||[".jpg"])[0];
-    event.formData.append(field, photo, "damage-photo-"+String(index+1).padStart(2,"0")+ext.toLowerCase());
-  });
+  if (photoAttachment) event.formData.append("attachment", photoAttachment);
 });
 
 form.addEventListener("submit", async (e) => {
@@ -603,23 +598,14 @@ form.addEventListener("submit", async (e) => {
   if (submitBtn.disabled) return;
   submitBtn.disabled = true;
   const picker = document.getElementById("damage-photos");
-  const files = selectedPhotos.slice();
-  if (files.reduce((sum, file) => sum + file.size, 0) > 10000000) {
-    submitBtn.textContent = "Preparing photos…";
-    picker.disabled = true;
-    preparedPhotos = [];
-    try {
-      const budget = Math.floor(9800000 / files.length);
-      for (const file of files) preparedPhotos.push(await resizeEstimatePhoto(file, budget));
-    } catch {
-      preparedPhotos = null;
-      setFieldError(picker, "Your browser could not resize these photos. Choose fewer photos or smaller JPEG copies.");
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Send Request";
-      return;
-    } finally {
-      picker.disabled = false;
-    }
+  submitBtn.textContent = "Preparing photos…";
+  try {
+    photoAttachment = await preparePhotoAttachment(selectedPhotos.slice(), resizeEstimatePhoto);
+  } catch {
+    setFieldError(picker, "Could not prepare these photos. Try smaller JPEG copies.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Request";
+    return;
   }
   submitBtn.textContent = "Sending…";
 
@@ -638,7 +624,7 @@ form.addEventListener("submit", async (e) => {
     successMsg.style.color="#ffb4a9";
     successMsg.classList.add("show");
   } finally {
-    preparedPhotos=null;
+    photoAttachment = null;
     submitBtn.disabled=false;
     submitBtn.textContent="Send Request";
   }
