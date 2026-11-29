@@ -23,13 +23,11 @@
   <div class="container"><section class="section-header"><h1>Free Collision Repair Estimate in Los Angeles</h1><p class="section-desc">Request a free estimate for collision or auto body repair. Share photos of the damage or call (323) 677-4777.</p></section><p><a href="tel:+13236774777">(323) 677-4777</a></p></div>
   <section class="contact section-black"><div class="container contact-grid" style="grid-template-columns:minmax(0,1fr);max-width:760px">
     <div class="contact-form-wrap">
-        <!-- Hidden iframe absorbs the FormSubmit POST response so the page never redirects -->
-        <iframe name="fs-iframe" style="display:none;" aria-hidden="true" title=""></iframe>
+
         <form class="contact-form" id="contact-form"
               method="POST"
               action="https://formsubmit.co/Starlinecollisioncenter@gmail.com"
               enctype="multipart/form-data"
-              target="fs-iframe"
               novalidate>
           <!-- FormSubmit config -->
           <input type="hidden" name="_subject" value="New Estimate Request – Starline Collision Center" />
@@ -98,7 +96,7 @@
             <input id="damage-photos" type="file" multiple name="attachment[]" accept="image/*,.heic,.heif" aria-describedby="photo-help" />
           </fieldset>
           <button type="submit" class="btn btn-gold btn-full">Send Request</button>
-          <div class="form-success" id="form-success">&#10004; Thank you! We'll be in touch shortly.</div>
+
         </form></div>
   </div></section>
   <section class="repair-faq"><div class="container"><h2>Frequently asked questions</h2><details><summary>What photos should I send?</summary><p>Include a wide view of the vehicle and close-ups of visible damage.</p></details>
@@ -112,6 +110,6 @@
   </div></footer>
 <span id="year" hidden></span><script src="/vendor/jszip.min.js" defer></script>
 <script src="/photo-attachment.js" defer></script>
-<script src="/script.js?v=photo-zip-1" defer></script>
+<script src="/script.js?v=photo-post-2" defer></script>
 </body>
 </html>

@@ -386,7 +386,6 @@ makeSelect.addEventListener("change", () => {
 
 // ── Contact form (client-side validation + mock submit) ───
 const form = document.getElementById("contact-form");
-const successMsg = document.getElementById("form-success");
 
 // Phone auto-format as user types → (XXX) XXX-XXXX
 document.getElementById("phone").addEventListener("input", (e) => {
@@ -597,36 +596,21 @@ form.addEventListener("submit", async (e) => {
   const submitBtn = form.querySelector('[type="submit"]');
   if (submitBtn.disabled) return;
   submitBtn.disabled = true;
-  const picker = document.getElementById("damage-photos");
-  submitBtn.textContent = "Preparing photos…";
+  const originalLabel = submitBtn.textContent;
+  const spanish = document.documentElement.lang.startsWith("es");
+  submitBtn.textContent = spanish ? "Preparando fotos…" : "Preparing photos…";
   try {
     photoAttachment = await preparePhotoAttachment(selectedPhotos.slice(), resizeEstimatePhoto);
+    // The standard FormSubmit POST handles file uploads and shows its response.
+    HTMLFormElement.prototype.submit.call(form);
   } catch {
-    setFieldError(picker, "Could not prepare these photos. Try smaller JPEG copies.");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send Request";
-    return;
-  }
-  submitBtn.textContent = "Sending…";
-
-  try {
-    const payload = new FormData(form);
-    const response = await fetch(form.action.replace("formsubmit.co/","formsubmit.co/ajax/"), {method:"POST",headers:{Accept:"application/json"},body:payload});
-    const result = await response.json();
-    if(!response.ok || !(result.success === true || result.success === "true")) throw new Error(result.message || "Submission rejected");
-    form.reset();
-    modelSelect.disabled=true;
-    successMsg.textContent="✔ Request accepted. Our team will contact you shortly.";
-    successMsg.style.color="";
-    successMsg.classList.add("show");
-  } catch(error) {
-    successMsg.textContent="We could not confirm your request was received. Your details and photos are still here. Please call (323) 677-4777 before retrying.";
-    successMsg.style.color="#ffb4a9";
-    successMsg.classList.add("show");
+    setFieldError(photoPicker, spanish
+      ? "No se pudieron preparar las fotos. Pruebe con imágenes JPEG más pequeñas."
+      : "Could not prepare or send these photos. Try smaller JPEG copies.");
   } finally {
     photoAttachment = null;
-    submitBtn.disabled=false;
-    submitBtn.textContent="Send Request";
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalLabel;
   }
 });
 
