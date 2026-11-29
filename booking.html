@@ -94,11 +94,11 @@
 
           <section class="booking-calendar-wrap" aria-label="Appointment calendar">
             <div style="padding:24px;border-bottom:1px solid rgba(212,175,55,.25)">
-<h2>Vehicle details &amp; photos</h2><p>Optional: send your vehicle information and up to 10 photos to our team. Then choose your appointment time below. Use the same email for both steps.</p>
+<h2>Vehicle details &amp; photos</h2><p>Optional: send your vehicle information and up to 10 photos to our team. Then choose your appointment time below. If you provide an email, use the same address when booking.</p>
 <form id="appointment-details" class="contact-form" action="https://formsubmit.co/Starlinecollisioncenter@gmail.com" method="POST" enctype="multipart/form-data" target="_blank">
 <input type="hidden" name="_subject" value="Appointment vehicle details – Starline Collision Center"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
 <div class="form-group"><label for="booking-name">Full name</label><input id="booking-name" name="Name" required autocomplete="name"></div>
-<div class="form-group"><label for="booking-email">Email</label><input id="booking-email" type="email" name="Email" required autocomplete="email"></div>
+<div class="form-group"><label for="booking-email">Email (optional)</label><input id="booking-email" type="email" name="Email" autocomplete="email"></div>
 <div class="form-group"><label for="booking-phone">Phone</label><input id="booking-phone" type="tel" name="Phone" required autocomplete="tel"></div>
 <div class="form-row"><div class="form-group"><label for="make">Vehicle make</label><select id="make" name="Vehicle Make"><option value="">Select make...</option></select></div><div class="form-group"><label for="model">Vehicle model</label><select id="model" name="Vehicle Model" disabled><option value="">Select model...</option></select></div></div>
 <div class="form-group"><label for="damage-photos">Add damage photos (up to 10)</label><input id="damage-photos" type="file" accept="image/*,.heic,.heif" multiple><p>Choose photos or take a picture, review the previews and remove any you do not want to send.</p></div>

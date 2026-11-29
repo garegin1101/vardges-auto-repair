@@ -537,6 +537,10 @@ async function resizeEstimatePhoto(file, budget) {
 
 form.addEventListener("formdata", (event) => {
   event.formData.delete("attachment[]");
+  if (!event.formData.get("email")) {
+    event.formData.delete("_autoresponse");
+    event.formData.delete("_replyto");
+  }
   if (photoAttachment) event.formData.append("attachment", photoAttachment);
 });
 
@@ -639,7 +643,7 @@ form.addEventListener("submit", async (e) => {
   if (!valid) return;
 
   // Set Reply-To so the owner can reply directly to the customer with one click
-  document.getElementById("_replyto").value = emailField.value;
+  document.getElementById("_replyto").value = address;
 
   const submitBtn = form.querySelector('[type="submit"]');
   if (submitBtn.disabled) return;
@@ -647,7 +651,7 @@ form.addEventListener("submit", async (e) => {
   const originalLabel = submitBtn.textContent;
   submitBtn.textContent = spanish ? "Preparando fotos…" : "Preparing photos…";
   try {
-    const emailError = await checkEmailDomain(address);
+    const emailError = address ? await checkEmailDomain(address) : "";
     if (emailField.value.trim() !== address) {
       setFieldError(emailField, copy("Check the updated email and submit again.", "Revise el correo actualizado y vuelva a enviar."));
       return;
