@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://starlinecollision.com/</loc>
@@ -36,5 +36,40 @@
   <url>
     <loc>https://starlinecollision.com/towing.html</loc>
   </url>
-  <url><loc>https://starlinecollision.com/es/</loc></url>
+  <url>
+    <loc>https://starlinecollision.com/es/</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/free-estimate/</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/estimado-gratis/</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/booking.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/aluminum-repair.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/reparacion-de-choques.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/pintura-automotriz.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/reparacion-de-chasis.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/abolladuras-y-rayones.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/reclamos-de-seguro.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/grua-24-horas.html</loc>
+  </url>
+  <url>
+    <loc>https://starlinecollision.com/es/reparacion-de-aluminio.html</loc>
+  </url>
 </urlset>

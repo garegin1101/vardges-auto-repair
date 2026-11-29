@@ -3,13 +3,16 @@
 ============================================================ */
 
 // ── Year ──────────────────────────────────────────────────
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 // ── Navbar scroll shadow ──────────────────────────────────
 const navbar = document.getElementById("navbar");
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 40);
-});
+if (navbar) {
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  });
+}
 
 // ── Mobile hamburger ──────────────────────────────────────
 const hamburger = document.getElementById("hamburger");
@@ -33,27 +36,29 @@ function openMenu() {
   bars[2].style.transform = "translateY(-7px) rotate(-45deg)";
 }
 
-hamburger.addEventListener("click", () => {
-  navLinks.classList.contains("open") ? closeMenu() : openMenu();
-});
+if (hamburger && navLinks) {
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.contains("open") ? closeMenu() : openMenu();
+  });
 
-// Close on nav link tap
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", closeMenu);
-});
+  // Close on nav link tap
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
 
-document.addEventListener("click", (event) => {
-  if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-    closeMenu();
-  }
-});
+  document.addEventListener("click", (event) => {
+    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+      closeMenu();
+    }
+  });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navLinks.classList.contains("open")) {
-    closeMenu();
-    hamburger.focus();
-  }
-});
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      closeMenu();
+      hamburger.focus();
+    }
+  });
+}
 
 // ── Scroll-reveal (fade-up) ───────────────────────────────
 const fadeEls = document.querySelectorAll(
@@ -711,11 +716,13 @@ window.addEventListener(
 const appleDirections = document.getElementById("apple-directions");
 const googleDirections = document.getElementById("google-directions");
 
-if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
-  appleDirections.classList.replace("btn-outline", "btn-gold");
-  googleDirections.classList.replace("btn-gold", "btn-outline");
-} else {
-  appleDirections.before(googleDirections);
+if (appleDirections && googleDirections) {
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    appleDirections.classList.replace("btn-outline", "btn-gold");
+    googleDirections.classList.replace("btn-gold", "btn-outline");
+  } else {
+    appleDirections.before(googleDirections);
+  }
 }
 
 // Load the reviews feed independently of the Google Maps fallback link.
