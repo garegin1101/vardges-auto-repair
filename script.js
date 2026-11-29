@@ -466,29 +466,6 @@ function collect(picker){for(const file of Array.from(picker.files)){if(selected
 photoPicker.addEventListener("change",()=>collect(photoPicker));camera.addEventListener("change",()=>collect(camera));
 form.addEventListener("reset",()=>{selectedPhotos=[];renderPhotos();});renderPhotos();
 
-const guideSteps=spanish ? ["Vista delantera","Vista trasera","Lado del conductor","Lado del pasajero","Etiqueta del VIN","Vista general de los daños","Detalle de los daños","Daño adicional","Daño adicional","Daño adicional"] : ["Front view","Rear view","Driver side","Passenger side","VIN door sticker","Damage overview","Damage close-up","Additional damage","Additional damage","Additional damage"];
-const guide=document.createElement("dialog");guide.style.cssText="width:min(94vw,520px);max-height:92vh;background:#171717;color:white;border:1px solid #d4af37;border-radius:14px;padding:14px;box-sizing:border-box";
-guide.innerHTML='<p style="color:#d4af37;font-weight:bold" data-step></p><p data-hint></p><video autoplay muted playsinline style="width:100%;max-height:50vh;background:#222;border-radius:8px"></video><p role="status" data-status></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" data-shot>📷 Capture</button><button type="button" data-skip>Skip</button><button type="button" data-finish>Finish</button></div>';
-document.body.append(guide);
-guide.querySelectorAll("button").forEach(b=>b.style.cssText="flex:1;padding:14px 8px;border:1px solid #d4af37;border-radius:8px;background:#252018;color:#f3c45f;font-size:15px");
-if (spanish) {
-  guide.querySelector("[data-shot]").textContent = "📷 Capturar";
-  guide.querySelector("[data-skip]").textContent = "Omitir";
-  guide.querySelector("[data-finish]").textContent = "Finalizar";
-}
-const video=guide.querySelector("video"),shot=guide.querySelector("[data-shot]"),status=guide.querySelector("[data-status]");
-let stream=null,step=0,session=0;
-function stopCamera(){session++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;}
-function updateGuide(){guide.querySelector("[data-step]").textContent=guideSteps[step]+" · "+selectedPhotos.length+copy("/10 captured", "/10 tomadas");guide.querySelector("[data-hint]").textContent=step<4?copy("Keep the entire vehicle visible in the frame.", "Mantenga todo el vehículo dentro del encuadre."):step===4?copy("Photograph the VIN label inside the driver door.", "Fotografíe la etiqueta del VIN dentro de la puerta del conductor."):copy("Show the damaged area clearly in good light.", "Muestre el área dañada con buena iluminación.");}
-function finishGuide(){stopCamera();if(guide.open)guide.close();renderPhotos();}
-guide.addEventListener("close",stopCamera);guide.addEventListener("cancel",stopCamera);
-guide.querySelector("[data-finish]").onclick=finishGuide;
-guide.querySelector("[data-skip]").onclick=()=>{if(++step>=guideSteps.length)finishGuide();else updateGuide();};
-take.onclick=async()=>{if((!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)||!guide.showModal){camera.click();return;}step=0;updateGuide();status.textContent=copy("Opening camera…", "Abriendo la cámara…");shot.disabled=true;guide.showModal();const token=++session;try{const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false});if(token!==session){media.getTracks().forEach(t=>t.stop());return;}stream=media;video.srcObject=stream;await video.play();if(token!==session)return;shot.disabled=false;status.textContent="";}catch(e){if(token!==session)return;status.textContent=copy("Camera unavailable. Finish and use Add Photos, or use the phone camera below.", "La cámara no está disponible. Agregue fotos o abra la cámara del teléfono.");shot.disabled=false;shot.textContent=copy("Open phone camera", "Abrir cámara del teléfono");}};
-shot.onclick=()=>{if(!stream){finishGuide();camera.click();return;}if(!video.videoWidth||selectedPhotos.length>=10)return;shot.disabled=true;const token=session;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{if(token!==session)return;shot.disabled=false;if(!blob){status.textContent=copy("Please try again.", "Intente de nuevo.");return;}selectedPhotos.push(new File([blob],"damage-"+(selectedPhotos.length+1)+".jpg",{type:"image/jpeg"}));renderPhotos();if(++step>=guideSteps.length||selectedPhotos.length>=10)finishGuide();else updateGuide();},"image/jpeg",.85);};
-guide.addEventListener("close",()=>{shot.textContent=copy("📷 Capture", "📷 Capturar");});
-window.addEventListener("pagehide",stopCamera);
-
 const yearInput=document.createElement("input");
 yearInput.type="number";yearInput.name="Vehicle Year";yearInput.min="1886";yearInput.max=String(new Date().getFullYear()+2);yearInput.placeholder=copy("e.g. 1983 or 2026", "Ej.: 1983 o 2026");yearInput.id="vehicle-year";
 const yearLabel=document.createElement("label");yearLabel.htmlFor=yearInput.id;yearLabel.textContent=copy("Vehicle Year", "Año del vehículo");
