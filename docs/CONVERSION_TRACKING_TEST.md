@@ -28,3 +28,8 @@ Code staged on `audit/call-conversion-tracking-20261207`, **not live**. No end-t
 - Add the shared listener to Spanish estimate and confirmation pages and EN/ES collision repair pages. Four HTML edits verified to insert exactly one deferred script tag without changing other content.
 - Node VM mock tests: 9/9 passed (unverified ID disabled, preview host blocked, no consent, reject, accept, unrelated clicks ignored, duplicate initialization, ES consent UI, event contains only contact method/page path). A fabricated ID was used only in a mock; no Google network request. This is not an end-to-end test or proof of any real call or new estimate delivery.
 - `generate_lead` remains unimplemented until a real successful form-delivery confirmation is available; do not count visits to confirmation pages as leads.
+
+## 2026-12-07 coverage audit
+- Enumerated all 25 HTML pages at c762d041: 12 already included the shared listener and 13 did not, although every page had telephone links. Added exactly one deferred `/measurement-events.js` reference to the remaining 13 pages on this draft branch. Each edit was checked to be reversible to the exact fetched HTML by removing only the inserted tag; no layout or form configuration changed.
+- EN/ES estimate forms both use the same FormSubmit destination and different language-specific confirmation URLs. A confirmation page is not proof of delivery; no new live submission was sent in this run.
+- Metadata-only Windsor query for Dec 7 returned no rows. The two candidate IDs remain unverified. The executable ID stays blank; no live analytics transmission or Ads activation.
