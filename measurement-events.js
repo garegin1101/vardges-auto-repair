@@ -1,7 +1,9 @@
 /* Starline phone-link intent instrumentation (staged only).
  * Does not track completed calls or send data without a separately installed
  * and consent-configured Google tag / GTM container.
- * Never put phone numbers or other personal information in analytics events.
+ * Intended GA4 web stream measurement ID (owner dictated): G-GRWRWGG5C5.
+ * Verify against GA4 Admin before enabling a tag; this identifier alone
+ * does not transmit events. Never put personal information in events.
  */
 (function () {
   "use strict";
