@@ -21,3 +21,10 @@ Dec 3-5, 2026: 28 clicks, $100.46 spend, 0 primary conversions, 3 all conversion
 
 ## Status
 Code staged on `audit/call-conversion-tracking-20261207`, **not live**. No end-to-end measurement confirmation, no advertising activation or spend.
+
+## 2026-12-07 follow-up — supersedes the older implementation description above
+- Direct gtag integration exists in this isolated branch, but its candidate measurement ID is **not independently verified**. The executable ID is deliberately blank until the GA4 Admin stream is confirmed. A production-host allowlist prevents this script from transmitting from arbitrary preview hosts. Do not merge or set an ID until verified.
+- The earlier review branch uses `G-JRWRWJJ5C5`; the previous audit branch code used `G-GRWRWGG5C5`. A Windsor account-metadata query for measurement_id returned zero rows; neither ID is independently established.
+- Add the shared listener to Spanish estimate and confirmation pages and EN/ES collision repair pages. Four HTML edits verified to insert exactly one deferred script tag without changing other content.
+- Node VM mock tests: 9/9 passed (unverified ID disabled, preview host blocked, no consent, reject, accept, unrelated clicks ignored, duplicate initialization, ES consent UI, event contains only contact method/page path). A fabricated ID was used only in a mock; no Google network request. This is not an end-to-end test or proof of any real call or new estimate delivery.
+- `generate_lead` remains unimplemented until a real successful form-delivery confirmation is available; do not count visits to confirmation pages as leads.

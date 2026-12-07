@@ -1,9 +1,12 @@
 /* Direct GA4 measurement. No GTM dependency. Consent required before loading Google. */
 (function () {
 "use strict";
+// Keep analytics disabled until the correct property/stream ID is independently verified.
+var ID="", key="starline_analytics_consent_v1", loaded=false;
+if(!/^G-[A-Z0-9]+$/.test(ID))return;
+if(!["starlinecollision.com","www.starlinecollision.com"].includes(window.location.hostname))return;
 if(window.__starlineMeasurementInitialized)return;
 window.__starlineMeasurementInitialized=true;
-var ID="G-GRWRWGG5C5", key="starline_analytics_consent_v1", loaded=false;
 function consent(){try{return localStorage.getItem(key)}catch(e){return null}}
 function store(v){try{localStorage.setItem(key,v)}catch(e){}}
 function load(){
