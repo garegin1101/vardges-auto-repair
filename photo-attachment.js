@@ -9,7 +9,10 @@ async function preparePhotoAttachment(files, resizePhoto) {
   for (const file of files) {
     photos.push(resize ? await resizePhoto(file, Math.floor(budget / files.length)) : file);
   }
-  if (photos.length === 1) return photos[0];
+  if (photos.length === 1) {
+    if (photos[0].size > 10000000) throw new Error('Photo exceeds the upload limit');
+    return photos[0];
+  }
 
   const archive = new JSZip();
   for (const [index, photo] of photos.entries()) {
