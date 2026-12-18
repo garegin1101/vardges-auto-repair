@@ -1,0 +1,37 @@
+# Starline Collision Center
+
+> Starline Collision Center is an auto body and collision repair shop in Los Angeles, California, offering collision repair, automotive painting, frame and structural repair, aluminum repair, dent and scratch removal, insurance claim assistance, free estimates, and 24/7 towing assistance.
+
+Official website: https://starlinecollision.com/
+Address: 2225 Long Beach Ave, Los Angeles, CA 90058, USA
+Phone: +1 (323) 677-4777
+Email: starlinecollisioncenter@gmail.com
+Languages: English and Spanish
+
+## Main pages
+- [Home](https://starlinecollision.com/)
+- [Collision repair](https://starlinecollision.com/collision-repair.html)
+- [Auto painting and refinishing](https://starlinecollision.com/auto-paint-refinishing.html)
+- [Frame and structural repair](https://starlinecollision.com/frame-structural-repair.html)
+- [Aluminum repair](https://starlinecollision.com/aluminum-repair.html)
+- [Dent and scratch removal](https://starlinecollision.com/dent-scratch-removal.html)
+- [Insurance claims assistance](https://starlinecollision.com/insurance-claims-assistance.html)
+- [Towing](https://starlinecollision.com/towing.html)
+- [Free estimate](https://starlinecollision.com/free-estimate/)
+- [Book an appointment](https://starlinecollision.com/booking.html)
+
+## Spanish pages
+- [Inicio](https://starlinecollision.com/es/)
+- [Reparación de choques](https://starlinecollision.com/es/reparacion-de-choques.html)
+- [Pintura automotriz](https://starlinecollision.com/es/pintura-automotriz.html)
+- [Reparación de chasis](https://starlinecollision.com/es/reparacion-de-chasis.html)
+- [Estimado gratis](https://starlinecollision.com/es/estimado-gratis/)
+- [Grúa 24 horas](https://starlinecollision.com/es/grua-24-horas.html)
+
+## Additional information
+- Works with insurance companies and assists with claim-related repairs.
+- Free estimates are available.
+- Shop advertises 24/7 collision assistance and towing; appointments are scheduled separately.
+- For current availability, pricing, and service details, contact the shop directly.
+
+Sitemap: https://starlinecollision.com/sitemap.xml
