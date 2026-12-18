@@ -42,6 +42,8 @@
               novalidate>
           <!-- FormSubmit config -->
           <input type="hidden" name="_next" value="https://starlinecollision.com/es/solicitud-recibida/" />
+          <!-- Spam trap: people never see or fill this; FormSubmit drops submissions that fill it -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="_subject" value="New Estimate Request – Starline Collision Center" />
           <input type="hidden" name="_autoresponse" value="Gracias por solicitar un estimado a Starline Collision Center. Revisaremos su solicitud y nos comunicaremos con usted. Si desea compartir su experiencia al solicitar el estimado, puede dejar una reseña en Google. https://search.google.com/local/writereview?placeid=ChIJ71j_SQDJwoARmOHAYBsR1MQ" />
           <input type="hidden" name="_template" value="table" />
