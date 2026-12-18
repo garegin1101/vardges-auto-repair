@@ -419,11 +419,6 @@ form.querySelectorAll("input, select, textarea").forEach((field) => {
   });
 });
 
-// ── Google Apps Script – customer confirmation email ────
-// Paste your deployed web app URL below after deploying the GAS project
-const GAS_URL =
-  "https://script.google.com/macros/s/AKfycbzgSjx0ZG78ITXLXaT2sbSOtERF1mPft-tNz2-iDbCnMxnrBZIC69M2UUApLbYFhZPnzQ/exec";
-
 function setFieldError(field, message) {
   field.classList.add("error");
   let errEl = field.parentElement.querySelector(".field-error");
