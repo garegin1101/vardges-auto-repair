@@ -1418,7 +1418,8 @@ main .frame-equipment {
 /* Service-area pages */
 .breadcrumbs { margin: 0 0 18px; color: #b8b8bf; font-size: 0.875rem; }
 .breadcrumbs a { color: var(--gold-light); }
-.area-page .about-text ul { margin: 0 0 12px 1.2em; }
+.area-page .about-text ul { margin: 0 0 12px 1.2em; list-style: disc; }
+.area-page .about-text h3 { margin: 18px 0 6px; font-size: 1.1rem; }
 .area-page .about-text li { margin-bottom: 6px; }
 .area-page .about-text a,
 .service-areas-home a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
