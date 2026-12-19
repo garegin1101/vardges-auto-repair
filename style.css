@@ -1415,6 +1415,25 @@ main .frame-equipment {
   padding-block: clamp(54px, 8vw, 100px);
 }
 
+/* Service-area pages */
+.breadcrumbs { margin: 0 0 18px; color: #b8b8bf; font-size: 0.875rem; }
+.breadcrumbs a { color: var(--gold-light); }
+.area-page .about-text ul { margin: 0 0 12px 1.2em; }
+.area-page .about-text li { margin-bottom: 6px; }
+.area-page .about-text a,
+.service-areas-home a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+.area-list,
+.service-areas-home ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px 24px;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0;
+}
+.service-areas-home { padding-block: clamp(48px, 7vw, 90px); }
+.service-areas-home p { margin-bottom: 18px; }
+
 .certification-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
