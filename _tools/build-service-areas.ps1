@@ -76,6 +76,7 @@ function Head($lg, $title, $desc, $url, $enUrl, $esUrl, [string[]]$ld) {
   <link rel="stylesheet" href="/style.css?v=mobile-fit-1" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet" />
 $scripts
+  <script src="/google-tag.js" defer></script>
 </head>
 "@
 }
